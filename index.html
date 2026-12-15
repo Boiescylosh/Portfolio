@@ -924,7 +924,6 @@
             align-items: center;
             gap: 12px;
             text-decoration: none;
-            group: social;
         }
 
         .social-row-icon {
@@ -999,8 +998,8 @@
 
         @media (max-width: 767px) {
             .navbar { padding: 12px 20px; }
-            .navbar-brand .brand-text { font-size: 12px; }
-            .navbar-brand .logo-anon { width: 24px; height: 24px; }
+            .navbar-brand .brand-text { font-size: 13px; }
+            .navbar-brand .logo-anon { width: 38px; height: 38px; }
             .navbar-links { display: none; }
             .hamburger { display: block; }
 
@@ -1078,8 +1077,8 @@
 
     <nav class="navbar">
         <a href="#hero" class="navbar-brand">
-    <img src="img/logo/logo.png" alt="Logo Boiescylosh" class="logo-anon" style="object-fit: cover; border-radius: 50%;">
-    <span class="brand-text">BOIESCYLOSH</span>
+            <img src="img/logo/logo.png" alt="Logo Boiescylosh" class="logo-anon" style="object-fit: cover; border-radius: 50%;">
+            <span class="brand-text">BOIESCYLOSH</span>
         </a>
 
         <ul class="navbar-links">
@@ -1652,7 +1651,7 @@
             const message = document.getElementById('contactMessage').value.trim();
             const subject = encodeURIComponent('Pesan Portfolio dari ' + name);
             const body = encodeURIComponent('Nama: ' + name + '\nEmail: ' + email + '\n\n' + message);
-            window.location.href = 'mailto:emailkamu@gmail.com?subject=' + subject + '&body=' + body;
+            window.location.href = 'mailto:razaqhinurhafizh@gmail.com?subject=' + subject + '&body=' + body;
         }
 
         const sections = document.querySelectorAll('section[id]');
