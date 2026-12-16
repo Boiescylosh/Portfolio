@@ -209,7 +209,7 @@
             color: #bbb;
             line-height: 1.6;
             font-style: italic;
-            text-align: left;
+            text-align: justify;
         }
 
         .hero-cta {
@@ -414,103 +414,86 @@
             font-weight: 600;
         }
 
-        .creative-block { margin-top: 32px; }
-
-        .creative-header {
-            text-align: center;
-            margin-bottom: 22px;
+        .software-block {
+            margin-top: 36px;
         }
 
-        .creative-header h2 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.3rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--cyan);
-        }
-
-        .creative-header h2 span { color: white; }
-
-        .creative-cards {
+        .software-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            align-items: start;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
         }
 
-        .creative-card {
+        .software-icon-box {
+            aspect-ratio: 1 / 1;
+            border: 1px solid rgba(0, 242, 255, 0.5);
+            border-radius: 10px;
             background: transparent;
-            border: 1px solid rgba(0, 242, 255, 0.5);
-            border-radius: 8px;
-            padding: 14px 16px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .creative-card:hover { border-color: var(--cyan); }
-
-        .creative-card-head {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-            padding-left: 18px;
-        }
-
-        .creative-card-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            background: rgba(0, 242, 255, 0.1);
-            border: 1px solid rgba(0, 242, 255, 0.5);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--cyan);
-            font-size: 0.8rem;
-            flex-shrink: 0;
+            padding: 14px;
+            transition: border-color 0.25s ease, transform 0.25s ease;
         }
 
-        .creative-card-head h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.78rem;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: white;
-            line-height: 1.3;
+        .software-icon-box:hover {
+            border-color: var(--cyan);
+            transform: translateY(-2px);
         }
 
-        .creative-item {
+        .software-icon-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .software-bars {
             display: flex;
-            align-items: flex-start;
-            gap: 6px;
-            margin-bottom: 8px;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .creative-item:last-child { margin-bottom: 0; }
+        .software-bar-row {
+            position: relative;
+            width: 100%;
+            height: 26px;
+            background: #2a2a2a;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
 
-        .creative-num {
-            flex-shrink: 0;
-            width: 12px;
-            color: var(--cyan);
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.72rem;
+        .software-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #00f2ff 0%, #00b4d8 55%, #0077b6 100%);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.35);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: #0a0a0a;
+            white-space: nowrap;
+            transition: width 3s cubic-bezier(0.22, 0.9, 0.3, 1);
+        }
+
+        .percent-text {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.68rem;
             font-weight: 700;
-            line-height: 1.45;
-            padding-top: 7px;
-            text-align: left;
-        }
-
-        .creative-desc-box {
-            flex: 1;
-            border: 1px solid rgba(0, 242, 255, 0.4);
-            border-radius: 4px;
-            padding: 7px 10px;
-            font-size: 0.72rem;
-            color: #ccc;
-            line-height: 1.45;
-            text-align: justify;
-            background: transparent;
+            color: #ffffff;
+            z-index: 2;
+            pointer-events: none;
         }
 
         .project-section {
@@ -540,6 +523,14 @@
             margin-bottom: 20px;
             border: 1px solid rgba(0, 242, 255, 0.4);
             box-shadow: 0 0 12px rgba(0, 242, 255, 0.12);
+        }
+
+        .project-desc {
+            font-size: 0.78rem;
+            color: #ccc;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            text-align: justify;
         }
 
         .photo-row { margin-bottom: 10px; }
@@ -610,7 +601,7 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            filter: brightness(0.4);
+            filter: brightness(0.75);
             transition: filter 0.25s ease;
         }
 
@@ -643,7 +634,7 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            filter: brightness(0.4);
+            filter: brightness(0.75);
             transition: filter 0.25s ease;
             pointer-events: none;
         }
@@ -999,7 +990,7 @@
         @media (max-width: 767px) {
             .navbar { padding: 12px 20px; }
             .navbar-brand .brand-text { font-size: 13px; }
-            .navbar-brand .logo-anon { width: 38px; height: 38px; }
+            .navbar-brand .logo-anon { width: 43px; height: 43px; }
             .navbar-links { display: none; }
             .hamburger { display: block; }
 
@@ -1015,29 +1006,28 @@
             .hero-about { margin-left: auto; margin-right: auto; }
             .about-divider { margin-left: auto; margin-right: auto; }
             .quote-box { margin-left: auto; margin-right: auto; }
-            .quote-text { text-align: left; }
-            .hero-cta { justify-content: center; margin-top: 30px; }
+            .quote-text { text-align: justify; }
+            .hero-cta { justify-content: center; margin-top: 120px; }
 
             .skills-section { padding: 80px 20px 50px; }
-            .skills-cards,
-            .creative-cards { grid-template-columns: 1fr; gap: 10px; }
-            .skills-header,
-            .creative-header { margin-bottom: 16px; }
-            .skills-header h2,
-            .creative-header h2 { font-size: 1.1rem; }
-            .skill-card,
-            .creative-card { padding: 12px 14px; }
+            .skills-cards { grid-template-columns: 1fr; gap: 10px; }
+            .skills-header { margin-bottom: 16px; }
+            .skills-header h2 { font-size: 1.1rem; }
+            .skill-card { padding: 12px 14px; }
             .skill-card-head { margin-bottom: 8px; padding-left: 16px; }
-            .creative-card-head { margin-bottom: 10px; padding-left: 16px; }
             .skill-list { gap: 5px; }
             .skill-list-item { font-size: 0.7rem; line-height: 1.4; }
             .skill-level-line { font-size: 0.72rem; }
             .skill-levels { padding-left: 16px; }
             .lang-box { padding: 12px 14px; }
             .lang-item { font-size: 0.7rem; }
-            .creative-item { gap: 5px; margin-bottom: 6px; }
-            .creative-num { font-size: 0.68rem; padding-top: 6px; width: 10px; }
-            .creative-desc-box { font-size: 0.68rem; padding: 6px 8px; }
+
+            .software-block { margin-top: 28px; }
+            .software-grid { gap: 8px; margin-bottom: 24px; }
+            .software-icon-box { padding: 10px; border-radius: 8px; }
+            .software-bar-row { height: 24px; }
+            .software-bar-fill { font-size: 0.62rem; padding: 0 8px; }
+            .percent-text { font-size: 0.62rem; right: 8px; }
 
             .project-section { padding: 80px 20px 50px; }
             .project-category-badge { font-size: 0.85rem; padding: 6px 12px; }
@@ -1112,14 +1102,14 @@
             <div class="hero-text">
                 <h1>Hello <span>Everyone</span></h1>
                 <p class="hero-about">
-                    I'm <strong>Razaqhi Nur Hafizh</strong>, an Arabic Language Education graduate from UIN Sunan Gunung Djati Bandung, currently based in Bandung Regency, West Java, Indonesia. Welcome to my portfolio.
+                    I'm <strong>Razaqhi Nur Hafizh</strong>, kelahiran asal Bandung, Jawa Barat, alumni mahasiswa UIN Sunan Gunung Djati Bandung dari jurusan Pendidikan Bahasa Arab. Welcome to my portfolio.
                 </p>
 
                 <div class="about-divider"></div>
 
                 <div class="quote-box">
-                    <div class="quote-title">Quotes of the Day</div>
-                    <p class="quote-text">"Terlalu banyak yang mencari seekor kuda, padahal kemampuannya cuma memberi makan kucing."</p>
+                    <div class="quote-title">Quote of the Day</div>
+                    <p class="quote-text">"Akal yang hidup sering kali mengubah arah pandang agar lebih bermakna, meskipun tiap hembusan angin dari berbagai arah selalu menjadi hasutan untuk tersesat dalam kabut di atas permukaan bumi."</p>
                 </div>
 
                 <div class="hero-cta">
@@ -1153,15 +1143,15 @@
                     <div class="skill-list">
                         <div class="skill-list-item">
                             <span class="skill-num">1.</span>
-                            <span>Menyusun Rencana Pelaksanaan Pembelajaran (RPP), laporan pertanggungjawaban, dan jurnal kegiatan</span>
+                            <span>Menyusun Rencana Pelaksanaan Pembelajaran (RPP), laporan pertanggungjawaban, dan jurnal kegiatan.</span>
                         </div>
                         <div class="skill-list-item">
                             <span class="skill-num">2.</span>
-                            <span>Menyusun surat-menyurat resmi serta Rencana Anggaran Biaya (RAB)</span>
+                            <span>Mengelola korespondensi resmi dan juga menyusun Rencana Anggaran Biaya (RAB).</span>
                         </div>
                         <div class="skill-list-item">
                             <span class="skill-num">3.</span>
-                            <span>Menyusun proposal kerja sama dan pengajuan sponsorship profesional yang ditujukan kepada perusahaan maupun instansi eksternal</span>
+                            <span>Merancang beberapa proposal kerja sama dan pengajuan sponsorship untuk perusahaan maupun instansi eksternal.</span>
                         </div>
                     </div>
                     <div class="skill-levels">
@@ -1179,15 +1169,15 @@
                     <div class="skill-list">
                         <div class="skill-list-item">
                             <span class="skill-num">1.</span>
-                            <span>Merekap dan menganalisis laporan penjualan harian, mingguan, serta bulanan</span>
+                            <span>Mengolah dan menganalisis laporan penjualan harian, mingguan, serta bulanan.</span>
                         </div>
                         <div class="skill-list-item">
                             <span class="skill-num">2.</span>
-                            <span>Mengelola pencatatan stok bahan baku dan perputaran persediaan outlet berbasis metode FIFO</span>
+                            <span>Mengelola pencatatan stok bahan baku dan perputaran persediaan outlet dengan metode FIFO.</span>
                         </div>
                         <div class="skill-list-item">
                             <span class="skill-num">3.</span>
-                            <span>Merekap serta menghitung alokasi anggaran kebutuhan peralatan ekstrakurikuler santri</span>
+                            <span>Menghitung serta mengelola alokasi anggaran kebutuhan peralatan ekstrakurikuler santri.</span>
                         </div>
                     </div>
                     <div class="skill-levels">
@@ -1197,53 +1187,35 @@
             </div>
 
             <div class="lang-box">
-                <div class="lang-box-title">LANGUAGE</div>
-                <div class="lang-item"><strong>Arabic :</strong> Proficient (Conversational, Writing &amp; Reading)</div>
-                <div class="lang-item"><strong>English :</strong> Basic (Conversational &amp; Reading)</div>
+                <div class="lang-box-title">DAILY LANGUAGE</div>
+                <div class="lang-item"><strong>Arabic :</strong> طَلِيْقٌ - مُتْقِيْنٌ</div>
+                <div class="lang-item"><strong>English :</strong> Basic - Intermediate</div>
             </div>
 
-            <div class="creative-block">
-                <div class="creative-header">
-                    <h2>CREATIVE <span>&amp; TOOLS</span></h2>
+            <div class="software-block">
+                <div class="skills-header">
+                    <h2>SOFTWARE</h2>
                 </div>
 
-                <div class="creative-cards">
-                    <div class="creative-card">
-                        <div class="creative-card-head">
-                            <div class="creative-card-icon">
-                                <i class="fas fa-photo-film"></i>
-                            </div>
-                            <h3>Graphic Design &amp; Video Editing</h3>
-                        </div>
+                <div class="software-grid">
+                    <div class="software-icon-box"><img src="img/software/1.png" alt="Alight motion"></div>
+                    <div class="software-icon-box"><img src="img/software/2.png" alt="VN"></div>
+                    <div class="software-icon-box"><img src="img/software/3.png" alt="Kinemaster"></div>
+                
+                    <div class="software-icon-box"><img src="img/software/4.png" alt="PicsArt"></div>
+                    <div class="software-icon-box"><img src="img/software/5.png" alt="Ibis paint X"></div>
+                    <div class="software-icon-box"><img src="img/software/6.png" alt="Canva"></div>
+                
+                    <div class="software-icon-box"><img src="img/software/7.png" alt="After Effect"></div>
+                    <div class="software-icon-box"><img src="img/software/8.png" alt="Python"></div>
+                    <div class="software-icon-box"><img src="img/software/9.png" alt="Bash Shell"></div>
+                
+                    <div class="software-icon-box"><img src="img/software/10.png" alt="HTML"></div>
+                    <div class="software-icon-box"><img src="img/software/11.png" alt="CSS"></div>
+                    <div class="software-icon-box"><img src="img/software/12.png" alt="JavaScript"></div>
+                </div>              
 
-                        <div class="creative-item">
-                            <span class="creative-num">1.</span>
-                            <div class="creative-desc-box">Merancang poster promosi "coming soon", publikasi kompetisi, dan konten berita menggunakan Canva</div>
-                        </div>
-                        <div class="creative-item">
-                            <span class="creative-num">2.</span>
-                            <div class="creative-desc-box">Memproduksi video cinematic aesthetic, tren transisi dinamis (JJ), motion graphics, serta intro/outro video menggunakan aplikasi VN, Alight Motion, dan KineMaster</div>
-                        </div>
-                    </div>
-
-                    <div class="creative-card">
-                        <div class="creative-card-head">
-                            <div class="creative-card-icon">
-                                <i class="fas fa-terminal"></i>
-                            </div>
-                            <h3>Web &amp; App Development</h3>
-                        </div>
-
-                        <div class="creative-item">
-                            <span class="creative-num">1.</span>
-                            <div class="creative-desc-box">Membangun website atau portofolio, halaman menu komersial, dan media ajar berbasis web menggunakan HTML, CSS, dan JavaScript</div>
-                        </div>
-                        <div class="creative-item">
-                            <span class="creative-num">2.</span>
-                            <div class="creative-desc-box">Mengembangkan aplikasi pembelajaran interaktif berbasis terminal menggunakan bahasa pemrograman Python dan Bash Shell</div>
-                        </div>
-                    </div>
-                </div>
+                <div class="software-bars" id="softwareBars"></div>
             </div>
 
         </div>
@@ -1253,7 +1225,10 @@
         <div class="project-wrapper">
 
             <div class="project-category">
-                <div class="project-category-badge">Visual &amp; Motion</div>
+                <div class="project-category-badge">Visuals</div>
+                <p class="project-desc">
+                   Memandang dunia fana yang menawan akan selalu abadi dalam tatapan sunyi, meski wujudnya tak pernah luput dari celah ketidaksempurnaan.
+                </p>
 
                 <div class="photo-row">
                     <div class="marquee marquee-left">
@@ -1348,7 +1323,10 @@
 
             <div class="project-category coding-block">
                 <div class="project-category-badge">Python CLI</div>
-
+                <p class="project-desc">
+                   Program pembelajaran interaktif dari tugas kuliah yang dibuat dalam terminal agar lebih praktis digunakan.
+                </p>
+                
                 <div class="marquee marquee-left">
                     <div class="marquee-track">
                         <div class="photo-item ratio-16-9"><img src="img/python-cli/1.jpg" alt="Python CLI"></div>
@@ -1369,10 +1347,10 @@
 
             <div class="project-category coding-block">
                 <div class="project-category-badge">Analytics</div>
-                <p style="font-size: 0.78rem; color: #bbb; margin-bottom: 12px; line-height: 1.5;">
-                     Rekap analisis data tugas ICT dari temen sekelas
+                <p class="project-desc">
+                   Pengolahan dan visualisasi analisis data untuk kebutuhan evaluasi tugas pelatihan kompetensi ICT.
                 </p>
-
+                              
                 <div class="marquee marquee-right">
                     <div class="marquee-track">
                         <div class="photo-item ratio-16-9"><img src="img/analytics/1.jpg" alt="Analytics"></div>
@@ -1416,8 +1394,8 @@
                             <span class="edu-sep">|</span>
                             <span class="edu-year">2022 – 2026</span>
                         </div>
-                        <span class="edu-degree">Bachelor of Education (B.Ed.) in Arabic Language</span>
-                        <p class="edu-desc">Focused on interactive Arabic teaching strategies, translation of texts and multimedia content, as well as curriculum development and digital learning media.</p>
+                        <span class="edu-degree">Pendidikan Bahasa Arab (S.Pd.)</span>
+                        <p class="edu-desc">Berfokus pada strategi pengajaran bahasa Arab yang interaktif, penerjemahan teks dan konten multimedia, serta pengembangan kurikulum dan media pembelajaran digital.</p>
                     </div>
                 </div>
 
@@ -1432,7 +1410,7 @@
                             <span class="edu-year">2015 – 2021</span>
                         </div>
                         <span class="edu-degree">Tarbiyatul Mu'allimin Al-Islamiyah (TMI)</span>
-                        <p class="edu-desc">Focused on active Arabic and English communication, trilingual public speaking Arabic, English, and Indonesian, Arabic literary studies and religious studies, as well as basic teaching practice.</p>
+                        <p class="edu-desc">Berfokus pada komunikasi aktif bahasa Arab dan Inggris, kemampuan berbicara di depan umum dalam tiga bahasa (Arab, Inggris, dan Indonesia), kajian sastra Arab dan ilmu keagamaan, serta praktik dasar mengajar.</p>
                     </div>
                 </div>
 
@@ -1459,7 +1437,7 @@
                             <span class="edu-year">2023 – 2024</span>
                         </div>
                         <span class="edu-degree">Ikatan Mahasiswa Alumni Darussalam</span>
-                        <p class="edu-desc">Responsible for the organization's visual asset production, including designing promotional posters, creating logos (Anatara), and producing intro animations for digital content and event branding.</p>
+                        <p class="edu-desc">Bertanggung jawab atas produksi aset visual organisasi, meliputi perancangan poster promosi, pembuatan logo (Anatara), serta produksi animasi video intro maupun outro untuk kebutuhan konten digital dan identitas acara.</p>
                     </div>
                 </div>
 
@@ -1470,12 +1448,12 @@
                     </div>
                     <div class="edu-content">
                         <div class="edu-school-row">
-                            <span class="edu-school">Extracurricular</span>
+                            <span class="edu-school">Ektrakurikuler</span>
                             <span class="edu-sep">|</span>
                             <span class="edu-year">2020 – 2021</span>
                         </div>
                         <span class="edu-degree">Balai Lapangan Kerja</span>
-                        <p class="edu-desc">Managed student attendance administration across technical skill divisions, conducted periodic facility and equipment audits, and prepared budget plans (RAB) along with financial reports for new inventory procurement.</p>
+                        <p class="edu-desc">Mengelola administrasi kehadiran peserta di berbagai divisi keterampilan teknis, melakukan audit berkala terhadap sarana dan peralatan, serta menyusun Rencana Anggaran Biaya (RAB) beserta laporan keuangan untuk pengadaan inventaris baru.</p>
                     </div>
                 </div>
 
@@ -1485,12 +1463,12 @@
                     </div>
                     <div class="edu-content">
                         <div class="edu-school-row">
-                            <span class="edu-school">Scout Competition Division</span>
+                            <span class="edu-school">Divisi Perlombaan Pramuka</span>
                             <span class="edu-sep">|</span>
                             <span class="edu-year">2018 – 2019</span>
                         </div>
                         <span class="edu-degree">Dewan Kerja Pasukan</span>
-                        <p class="edu-desc">Curated external competition updates and managed the selection and delegation of members based on specific event qualifications to optimize the contingent's competitive performance.</p>
+                        <p class="edu-desc">Mengurasi informasi perlombaan eksternal serta mengelola proses seleksi dan pendelegasian anggota berdasarkan kualifikasi cabang lomba guna mengoptimalkan capaian prestasi kontingen.</p>
                     </div>
                 </div>
 
@@ -1526,6 +1504,13 @@
                     <div class="social-row-icon"><i class="fab fa-tiktok"></i></div>
                     <div class="social-row-badge">
                         <span>Follow On Account?</span>
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/@_Razaqhi" target="_blank" rel="noopener noreferrer" class="social-row">
+                    <div class="social-row-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="social-row-badge">
+                        <span>Subscribe Channel YouTube?</span>
                         <i class="fas fa-arrow-up-right-from-square"></i>
                     </div>
                 </a>
@@ -1649,10 +1634,118 @@
             const name = document.getElementById('contactName').value.trim();
             const email = document.getElementById('contactEmail').value.trim();
             const message = document.getElementById('contactMessage').value.trim();
-            const subject = encodeURIComponent('Pesan singkat dari' + name);
+            const subject = encodeURIComponent('Pesan singkat dari ' + name);
             const body = encodeURIComponent('Nama: ' + name + '\nEmail: ' + email + '\n\n' + message);
             window.location.href = 'mailto:razaqhinurhafizh@gmail.com?subject=' + subject + '&body=' + body;
         }
+
+        function rand20to75() {
+            return Math.floor(Math.random() * (75 - 20 + 1)) + 20;
+        }
+
+        function buildSoftwareBars() {
+            const htmlCssValue = rand20to75();
+            const softwareApps = [
+                { name: 'Alight motion', percent: rand20to75() },
+                { name: 'VN', percent: rand20to75() },
+                { name: 'Kinemaster', percent: rand20to75() },
+                { name: 'PicsArt', percent: rand20to75() },
+                { name: 'Ibis paint X', percent: rand20to75() },
+                { name: 'Canva', percent: rand20to75() },
+                { name: 'After Effect', percent: rand20to75() },
+                { name: 'Python', percent: rand20to75() },
+                { name: 'Bash Shell', percent: rand20to75() },
+                { name: 'HTML', percent: htmlCssValue },
+                { name: 'CSS', percent: htmlCssValue },
+                { name: 'JavaScript', percent: rand20to75() }
+            ];
+
+            const softwareBars = document.getElementById('softwareBars');
+            if (!softwareBars) return;
+
+            softwareBars.innerHTML = '';
+            softwareApps.forEach(app => {
+                const row = document.createElement('div');
+                row.className = 'software-bar-row';
+                row.innerHTML = `
+                    <div class="software-bar-fill" data-target="${app.percent}">
+                        <span>${app.name}</span>
+                    </div>
+                    <span class="percent-text">0%</span>
+                `;
+                softwareBars.appendChild(row);
+            });
+        }
+
+        buildSoftwareBars();
+
+        let barIntervals = [];
+
+        function clearAllBarIntervals() {
+            barIntervals.forEach(iv => clearInterval(iv));
+            barIntervals = [];
+        }
+
+        function resetBars() {
+            clearAllBarIntervals();
+            document.querySelectorAll('.software-bar-row').forEach(row => {
+                const fill = row.querySelector('.software-bar-fill');
+                const textEl = row.querySelector('.percent-text');
+                if (fill) fill.style.width = '0%';
+                if (textEl) textEl.textContent = '0%';
+            });
+        }
+
+        function runBars() {
+            clearAllBarIntervals();
+            buildSoftwareBars();
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    document.querySelectorAll('.software-bar-row').forEach(row => {
+                        const fill = row.querySelector('.software-bar-fill');
+                        const textEl = row.querySelector('.percent-text');
+                        const target = parseInt(fill.dataset.target, 10);
+
+                        fill.style.width = target + '%';
+
+                        let current = 0;
+                        const step = Math.max(1, target / 50);
+                        const interval = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(interval);
+                            }
+                            textEl.textContent = Math.round(current) + '%';
+                        }, 80);
+                        barIntervals.push(interval);
+                    });
+                });
+            });
+        }
+
+        const softwareBlock = document.querySelector('.software-block');
+        let softwareVisible = false;
+
+        function checkSoftwareVisibility() {
+            if (!softwareBlock) return;
+            const rect = softwareBlock.getBoundingClientRect();
+            const triggerTop = window.innerHeight - 120;
+            const triggerBottom = 120;
+
+            const isVisible = rect.top < triggerTop && rect.bottom > triggerBottom;
+
+            if (isVisible && !softwareVisible) {
+                softwareVisible = true;
+                runBars();
+            } else if (!isVisible && softwareVisible) {
+                softwareVisible = false;
+                resetBars();
+            }
+        }
+
+        window.addEventListener('scroll', checkSoftwareVisibility);
+        window.addEventListener('load', checkSoftwareVisibility);
 
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.navbar-links a');
